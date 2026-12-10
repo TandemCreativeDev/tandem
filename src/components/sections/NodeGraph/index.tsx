@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
@@ -29,12 +29,26 @@ export default function NodeGraph({ seed }: NodeGraphProps) {
     return () => window.removeEventListener("resize", check);
   }, []);
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setInView(entry.isIntersecting),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
   if (reducedMotion) return null;
 
   return (
-    <div className="w-full h-full motion-safe:animate-fade-in">
+    <div ref={containerRef} className="w-full h-full motion-safe:animate-fade-in">
       <Canvas
         flat
+        frameloop={inView ? "always" : "never"}
         camera={{ position: [0, 0, 18], fov: 70 }}
         gl={{ antialias: true, alpha: false }}
         dpr={[1, isMobile ? 1.5 : 2]}

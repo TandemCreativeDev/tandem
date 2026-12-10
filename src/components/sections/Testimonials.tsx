@@ -25,7 +25,7 @@ export default function TestimonialsSection() {
       className="m-auto flex w-10/12 grid-cols-12 flex-col gap-4 py-20 md:py-28 lg:grid lg:w-full"
     >
       <h2 className="col-span-2 col-start-3 font-tandem-mono-medium text-xs uppercase">
-        ■ {nav_items[4]}
+        <span aria-hidden="true">■ </span>{nav_items[4]}
       </h2>
       <div className="col-span-5 col-start-7 flex flex-col gap-20">
         {testimonialsArr.map((testimonial, index) => {

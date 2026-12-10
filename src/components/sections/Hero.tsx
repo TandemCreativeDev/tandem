@@ -20,7 +20,6 @@ export default function Hero() {
       className="relative h-screen overflow-hidden bg-black"
       onClick={() => setSeed((s) => s + 1)}
     >
-      <h2 className="hidden">{nav_items[0]}</h2>
       <div className="absolute inset-0" aria-hidden="true">
         <NodeGraph seed={seed} />
       </div>
@@ -35,9 +34,9 @@ export default function Hero() {
             className="absolute inset-0 -m-16 rounded-full bg-black/80 blur-3xl"
             aria-hidden="true"
           />
-          <span className="relative pointer-events-auto text-white text-5xl sm:text-7xl max-w-[1000px] text-pretty text-center uppercase font-tandem-condensed-medium leading-tight">
+          <h1 className="relative pointer-events-auto text-white text-5xl sm:text-7xl max-w-[1000px] text-pretty text-center uppercase font-tandem-condensed-medium leading-tight">
             From discovery to deployment, <br /> we run in tandem with you
-          </span>
+          </h1>
           <span className="relative pointer-events-auto text-xl text-white w-10/12 xl:w-1/3 text-center mt-5 text-pretty font-tandem-regular">
             End to end full-stack development and AI engineering
           </span>

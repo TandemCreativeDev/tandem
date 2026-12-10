@@ -10,12 +10,19 @@ import {
 } from "@/fonts/fonts";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://runintandem.com"),
   title: {
     default: "Tandem Creative Dev",
     template: "%s | Tandem Creative Dev",
   },
   description:
     "Tandem is a creative development agency who prioritise human-centered design, based in London.",
+  openGraph: {
+    type: "website",
+    siteName: "Tandem Creative Dev",
+    locale: "en_GB",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

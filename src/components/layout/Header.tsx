@@ -18,7 +18,7 @@ export default function Header() {
       const scrollPosition = window.scrollY;
       setHasScrolledPastHero(scrollPosition > heroHeight);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -88,7 +88,7 @@ export default function Header() {
             href={"#home"}
             onClick={() => setIsOpen(false)}
           >
-            <h1 className="text-center flex gap-1 group">
+            <span className="text-center flex gap-1 group">
               <span className="text-gray-400 opacity-0 group-hover:opacity-100 motion-safe:transition-opacity hidden md:block">
                 &lt;
               </span>
@@ -96,7 +96,7 @@ export default function Header() {
               <span className="text-gray-400 opacity-0 group-hover:opacity-100 motion-safe:transition-opacity hidden md:block">
                 /&gt;
               </span>
-            </h1>
+            </span>
           </Link>
           <div className="self-end xl:block hidden">
             <Nav setIsOpen={setIsOpen} />

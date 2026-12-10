@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 
 import TextInput from "../ui/TextInput";
@@ -21,6 +21,7 @@ export default function ContactSection() {
 
   const [formData, setFormData] = useState(contactForm);
   const [errorAnnouncement, setErrorAnnouncement] = useState("");
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: { target: { name: string; value: string } }) => {
     const { name, value } = e.target;
@@ -29,20 +30,21 @@ export default function ContactSection() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
     const fd = new FormData();
     for (const key in formData) {
       fd.append(key, formData[key]);
     }
+    fd.append("website", honeypotRef.current?.value ?? "");
+    // Add confirmation dialog
+    const confirmed = window.confirm(
+      "Send message? This will share your contact details with Tandem.",
+    );
+    if (!confirmed) {
+      return;
+    }
     const toastId = toast.loading("Sending message...");
     try {
-      // Add confirmation dialog
-      const confirmed = window.confirm(
-        "Send message? This will share your contact details with Tandem.",
-      );
-      if (!confirmed) {
-        toast.dismiss(toastId);
-        return;
-      }
 
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -56,6 +58,8 @@ export default function ContactSection() {
             formData.name.trim().split(" ")[0]
           }, we’ll be in touch soon!`,
         );
+        setFormData(contactForm);
+        form.reset();
       } else {
         const errorMessage = `Something went wrong: ${data.error}`;
         toast.error(errorMessage);
@@ -89,6 +93,17 @@ export default function ContactSection() {
             </span>{" "}
             we will tell you honestly whether we can help.
           </legend>
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website">Leave this empty</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              ref={honeypotRef}
+            />
+          </div>
           {contact_form.map((field) => (
             <TextInput
               key={field.id}
