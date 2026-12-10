@@ -18,7 +18,7 @@ export default function Header() {
       const scrollPosition = window.scrollY;
       setHasScrolledPastHero(scrollPosition > heroHeight);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

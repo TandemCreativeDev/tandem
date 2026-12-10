@@ -24,6 +24,7 @@ export default function Testimonial({
             src={`/clients/${src}.jpg`}
             alt={`Portrait of ${client}`}
             fill
+            sizes="40px"
             className="object-cover"
             loading="lazy"
           />

@@ -10,6 +10,7 @@ export const diatypeMedium = localFont({
   src: "./ABCDiatype-Medium.woff2",
   variable: "--font-diatype-medium",
   display: "swap",
+  preload: false,
 });
 
 export const diatypeMonoRegular = localFont({
