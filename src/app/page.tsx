@@ -13,6 +13,9 @@ import ContactSection from "@/components/sections/Contact";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+// Rebuild once a day so the "time ago" dates on review cards stay correct.
+export const revalidate = 86400;
+
 export default function HeroPage() {
   return (
     <>
