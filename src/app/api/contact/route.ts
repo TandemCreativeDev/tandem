@@ -1,19 +1,49 @@
 import { transporter } from "@/utils/nodemailer";
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function field(formData: FormData, key: string, max: number): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
 export async function POST(request: Request) {
   const formData = await request.formData();
-  try {
-    const name = formData.get("name") as string;
-    const firstName = name.trim().split(" ")[0];
-    const company = formData.get("company");
-    const email = formData.get("email");
-    const phoneNumber = formData.get("phoneNumber");
-    const message = formData.get("message");
 
+  // Honeypot: people never see this field, robots fill it in.
+  if (field(formData, "website", 200) !== "") {
+    return Response.json({ message: "Thanks, we will be in touch shortly." });
+  }
+
+  const rawName = field(formData, "name", 100).replace(/[\r\n"<>]/g, " ");
+  const rawEmail = field(formData, "email", 200);
+  const rawMessage = field(formData, "message", 5000);
+  if (!rawName || !rawMessage || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(rawEmail)) {
+    return Response.json(
+      { error: "Please fill in your name, a valid email and a message." },
+      { status: 400 },
+    );
+  }
+
+  const firstName = escapeHtml(rawName.split(" ")[0]);
+  const name = escapeHtml(rawName);
+  const email = escapeHtml(rawEmail);
+  const company = escapeHtml(field(formData, "company", 200));
+  const phoneNumber = escapeHtml(field(formData, "phoneNumber", 50));
+  const message = escapeHtml(rawMessage).replace(/\n/g, "<br>");
+
+  try {
     const tandemEmail = await transporter.sendMail({
-      from: `${name} <websiteform@runintandem.com>`,
+      from: `${rawName} <websiteform@runintandem.com>`,
       to: "Max <max@runintandem.com>, Jack <jack@runintandem.com>",
-      subject: `${firstName} wants to get in touch`,
+      subject: `${rawName.split(" ")[0]} wants to get in touch`,
       headers: {
         "List-Unsubscribe": `<mailto:hello@runintandem.com?subject=Unsubscribe>, <https://runintandem.com/unsubscribe>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
@@ -48,7 +78,7 @@ export async function POST(request: Request) {
             <p>Please reach out to them within 2 working days.</p>
             <p><strong>- Tandem Website Notification</strong></p>
             <div class="footer">
-            <p>&copy; 2025 Tandem | Internal Use Only</p>
+            <p>&copy; ${new Date().getFullYear()} Tandem | Internal Use Only</p>
             </div>
         </div>
         </body>
@@ -58,8 +88,8 @@ export async function POST(request: Request) {
 
     const userEmail = await transporter.sendMail({
       from: `Tandem Creative Dev <${process.env.EMAIL_USER}>`,
-      to: `${name} <${email}>`,
-      subject: `Hi ${firstName}, thanks for getting in touch`,
+      to: `${rawName} <${rawEmail}>`,
+      subject: `Hi ${rawName.split(" ")[0]}, thanks for getting in touch`,
       headers: {
         "List-Unsubscribe": `<mailto:hello@runintandem.com?subject=Unsubscribe>, <https://runintandem.com/unsubscribe>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
@@ -96,19 +126,19 @@ export async function POST(request: Request) {
             <p>Looking forward to speaking with you!</p>
             <p>Best,<br><strong>The Tandem Team</strong></p>
             <div class="footer">
-            <p>&copy; 2025 Tandem | All Rights Reserved</p>
+            <p>&copy; ${new Date().getFullYear()} Tandem | All Rights Reserved</p>
             </div>
         </div>
         </body>
         </html>
         `,
     });
+    console.log("Email sent to Tandem: %s", tandemEmail.messageId);
+    console.log("Email sent to user: %s", userEmail.messageId);
     return Response.json(
       { message: `Thanks ${firstName}, we will be in touch shortly.` },
       { status: 200 }
     );
-    console.log("Email sent to Tandem: %s", tandemEmail.messageId);
-    console.log("Email sent to user: %s", userEmail.messageId);
   } catch (error) {
     console.error(error);
     return Response.json(
