@@ -114,14 +114,6 @@ export async function POST(request: Request) {
         <div class="container">
             <h2>Thank You, <span style="color: #0073e6;">${firstName}</span>!</h2>
             <p>We’ve received your message and appreciate you reaching out. One of our team members will be in touch within 2 working days.</p>
-            <p>For your records, here are the details you submitted:</p>
-            <div class="details">
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Company:</strong> ${company}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Phone Number:</strong> ${phoneNumber}</p>
-            <p><strong>Message:</strong><br> ${message}</p>
-            </div>
             <p>If you need to reach us sooner, feel free to reply to this email.</p>
             <p>Looking forward to speaking with you!</p>
             <p>Best,<br><strong>The Tandem Team</strong></p>
