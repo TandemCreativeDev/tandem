@@ -23,29 +23,26 @@ export default function TeamPortrait({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${teamMember}'s linkedin profile`}
-        role="link"
         className="flex flex-col"
       >
-        <button role="link">
-          <div
-            className={`transition-all duration-700 motion-reduce:transition-none ${
-              activeImage === teamMember
-                ? "md:max-w-[500px] md:max-h-[500px]"
-                : activeImage === otherTeamMember
-                  ? "md:max-w-[380px] md:max-h-[380px]"
-                  : "md:max-w-[400px] md:max-h-[400px]"
-            }`}
-          >
-            <Image
-              src={`/portraits/portrait-[${teamMember}].jpg`}
-              alt={`Portrait of ${teamMember}, Tandem co-founder`}
-              width={500}
-              height={500}
-              onMouseEnter={() => setActiveImage(teamMember)}
-              loading="lazy"
-            />
-          </div>
-        </button>
+        <div
+          className={`transition-all duration-700 motion-reduce:transition-none ${
+            activeImage === teamMember
+              ? "md:max-w-[500px] md:max-h-[500px]"
+              : activeImage === otherTeamMember
+                ? "md:max-w-[380px] md:max-h-[380px]"
+                : "md:max-w-[400px] md:max-h-[400px]"
+          }`}
+        >
+          <Image
+            src={`/portraits/portrait-[${teamMember}].jpg`}
+            alt={`Portrait of ${teamMember}, Tandem co-founder`}
+            width={500}
+            height={500}
+            onMouseEnter={() => setActiveImage(teamMember)}
+            loading="lazy"
+          />
+        </div>
         <p className="mt-5 md:mt-0">{teamMember}</p>
         <p>Co-Founder \ Full-Stack Developer</p>
       </Link>

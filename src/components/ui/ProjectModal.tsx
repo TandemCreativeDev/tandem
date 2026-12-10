@@ -79,7 +79,7 @@ export default function ProjectModal({
       className="fixed inset-0 flex items-center justify-center z-50"
       role="dialog"
       aria-modal="true"
-      aria-labelledby={`Project details: ${title}`}
+      aria-labelledby="project-modal-title"
     >
       <div
         className={clsx(
@@ -104,7 +104,10 @@ export default function ProjectModal({
       >
         <div className={modalClasses}>
           <div className="flex justify-between">
-            <h2 className="text-white text-3xl uppercase mb-8 font-tandem-condensed-medium truncate">
+            <h2
+              id="project-modal-title"
+              className="text-white text-3xl uppercase mb-8 font-tandem-condensed-medium truncate"
+            >
               {title}
             </h2>
             <div className="flex-shrink-0">

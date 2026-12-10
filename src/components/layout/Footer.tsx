@@ -13,10 +13,12 @@ export default function FooterSection() {
       </h2>
       <div className="col-span-1 col-start-8 h-full overflow-visible whitespace-nowrap pl-20 md:pl-0">
         <h3 className="mb-5 md:mb-20">index</h3>
-        <SectionLinks
-          className="flex flex-col font-tandem-condensed-medium text-5xl"
-          startIndex={0}
-        />
+        <nav aria-label="Footer">
+          <SectionLinks
+            className="flex flex-col font-tandem-condensed-medium text-5xl"
+            startIndex={0}
+          />
+        </nav>
       </div>
       <div className="col-span-12 col-start-1 flex py-10">
         <div className="flex w-7/12 flex-col gap-32 pl-10 md:flex-row">

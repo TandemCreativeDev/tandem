@@ -15,7 +15,7 @@ export default function Testimonial({
 }: TestimonialProps) {
   return (
     <figure className="flex flex-col">
-      <blockquote cite="testimonial">
+      <blockquote>
         <p>{content}</p>
       </blockquote>
       <figcaption className="flex mt-5 border-t-2 border-t-gray-500 pt-4">

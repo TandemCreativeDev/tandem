@@ -32,18 +32,22 @@ export default function MobileProjectImages({
             </button>
           )}
           {project.renderOnMobile && (
-            <Image
-              sizes="100vw"
-              height={300}
-              width={380}
-              alt={`Mockup of ${project.title}`}
-              src={`/mobile/${project.src}.jpg`}
+            <button
+              type="button"
+              aria-label={`View details for ${project.title}`}
               onClick={() => {
                 setSelectedProject(index);
                 openModal();
               }}
-              className="cursor-pointer"
-            />
+            >
+              <Image
+                sizes="100vw"
+                height={300}
+                width={380}
+                alt={`Mockup of ${project.title}`}
+                src={`/mobile/${project.src}.jpg`}
+              />
+            </button>
           )}
         </div>
       ))}

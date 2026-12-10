@@ -23,7 +23,6 @@ export default function SectionLinks({
 }: SectionLinksProps) {
   return (
     <ul
-      role="navigation"
       className={twMerge("group pointer-events-none", className)}
     >
       {nav_items.map((item, index) => (
