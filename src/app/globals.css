@@ -151,3 +151,9 @@ section {
 .skip-link:focus {
   top: 0;
 }
+
+@media (hover: hover) {
+  .reviews-track:hover {
+    animation-play-state: paused;
+  }
+}

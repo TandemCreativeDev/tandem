@@ -10,6 +10,7 @@ export default {
     extend: {
       animation: {
         marquee: "marquee 15s linear infinite",
+        "marquee-reviews": "marquee-reviews 20s linear infinite",
         "scale-in": "scaleIn 0.3s ease-out forwards",
         "scale-out": "scaleOut 0.4s ease-in forwards",
         "fade-in": "fadeIn 1.2s ease-in forwards",
@@ -23,6 +24,12 @@ export default {
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
+        },
+        // Moves the track left by exactly one of its 4 identical groups.
+        // 25% = 100% / COPIES in src/components/sections/Reviews.tsx. Change both together.
+        "marquee-reviews": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-25%)" },
         },
         scaleIn: {
           "0%": { transform: "scale(0.95)", opacity: "0" },

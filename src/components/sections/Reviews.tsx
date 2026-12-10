@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import ReviewCard from "@/components/ui/ReviewCard";
 
 function timeAgo(date: string): string {
@@ -48,6 +49,10 @@ const reviews = [
 ];
 
 const OVERALL_RATING = 5.0;
+
+// Number of identical groups in the track. Must match the keyframe
+// "marquee-reviews" in tailwind.config.ts (it moves 100% / COPIES).
+const COPIES = 4;
 
 export default function ReviewsSection() {
   return (
@@ -107,15 +112,17 @@ export default function ReviewsSection() {
         ))}
       </ul>
 
-      <div className="flex justify-center">
+      <div className="motion-reduce:overflow-x-auto">
         <div
-          className="flex gap-6 w-max motion-safe:animate-marquee"
-          style={{ animationDuration: "40s" }}
+          className="reviews-track flex w-max motion-safe:animate-marquee-reviews motion-reduce:mx-auto motion-reduce:pl-6"
           aria-hidden="true"
         >
-          {[reviews, reviews, reviews, reviews].map((set, s) => (
-            <div key={s} className="flex gap-6">
-              {set.map((review, i) => (
+          {Array.from({ length: COPIES }).map((_, s) => (
+            <div
+              key={s}
+              className={clsx("flex gap-6 pr-6", s > 0 && "motion-reduce:hidden")}
+            >
+              {reviews.map((review, i) => (
                 <ReviewCard
                   key={i}
                   reviewer={review.reviewer}
